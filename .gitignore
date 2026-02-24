@@ -1,0 +1,9 @@
+shopowner/target/
+shopowner/*.log
+shopowner/*.class
+
+FP/node_modules/
+FP/dist/
+
+.vscode/
+.idea/

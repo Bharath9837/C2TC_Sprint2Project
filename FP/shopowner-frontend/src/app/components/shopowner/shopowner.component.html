@@ -1,0 +1,39 @@
+<h2>Shopowner Management</h2>
+
+<div class="form-box">
+  <input type="text" placeholder="Owner Name" [(ngModel)]="newOwner.name">
+  <input type="text" placeholder="Shop Name" [(ngModel)]="newOwner.shopName">
+  <input type="text" placeholder="Shop Number" [(ngModel)]="newOwner.shopNumber">
+  <input type="text" placeholder="Phone" [(ngModel)]="newOwner.phone"> 
+
+  <button (click)="saveOwner()">
+    {{ isEditMode ? 'Update' : 'Add' }}
+  </button>
+
+  <button *ngIf="isEditMode" (click)="resetForm()">Cancel</button>
+</div>
+
+<br>
+
+<table border="1">
+  <tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Shop Name</th>
+    <th>Shop Number</th>
+    <th>Phone</th>
+    <th>Action</th>
+  </tr>
+
+  <tr *ngFor="let owner of shopowners">
+    <td>{{ owner.id }}</td>
+    <td>{{ owner.name }}</td>
+    <td>{{ owner.shopName }}</td>
+    <td>{{ owner.shopNumber }}</td>
+    <td>{{ owner.phone }}</td> 
+    <td>
+      <button (click)="editOwner(owner)">Edit</button>
+      <button (click)="deleteOwner(owner.id)">Delete</button>
+    </td>
+  </tr>
+</table>
